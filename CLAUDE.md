@@ -293,6 +293,32 @@ changes the *next* scaffold, never an existing syllabus.
   rules, because they move around the weekday. They show on in-person summer
   schedules but not online ones, which do not list single holidays.
 
+## SP27 pages are full
+
+Each SP27 syllabus is 8 pages with the schedule alone on the last page
+(`\newpage` before it). In `SP27 HIST 1493` page 7 has no spare lines: one
+added sentence pushes the Resources list onto a near-empty ninth page, and
+text cut from the late sections does not always pull it back, because a heading
+that cannot fit with its first paragraph moves to the next page. After any
+edit, rebuild and check the page count (`pdfinfo`), not just the Markdown.
+
+A pipe table's column widths come from its dash separator row, not from the
+cell text. `SP27 HIST 1103 Online` has its own separator (narrow Due, wide
+Topic); `skeleton-online.md` keeps 1493 Online's wide Due column, which its
+weekly InQuizitive deadlines need. A fresh 1103 Online scaffold therefore
+spills its finals row onto a ninth page until it gets 1103's separator.
+
+## Extension and documentation policy (SP27, 2026-11-06)
+
+The SP27 syllabi and the survey and online skeletons were rewritten to close
+extension loopholes, each with a clause an instructor can cite in a denial:
+illness documentation must come from a clinical visit during the illness (no
+after-the-fact self-report notes, no note-selling services), is due within
+three days (counted from when an emergency let the student make contact), and
+nothing is extended until approved in writing. `skeleton-upper.md` was **not**
+updated, because no SP27 course uses it: carry the same changes over before
+scaffolding an upper-division course.
+
 ## Publishing to the website
 
 `./publish-web.py` generates `website/content/courses/<course>/index.md` from
