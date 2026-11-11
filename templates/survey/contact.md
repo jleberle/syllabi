@@ -3,6 +3,4 @@
 Student Hours: [student hours]\
 Email: <jared.eberle@okstate.edu>
 
-Teaching assistant contact information and student hours are on Canvas.
-
-**Contacting us**: Please include your full name, course information (date and time or five-digit CRN), and the issue in every email, since I teach multiple sections of {{course}}. This syllabus answers most common questions (exams, assignments, student hours, etc.), so I may point you back to it. Emails sent after 5PM or on the weekend are answered the next business day.
+**Contacting us**: Email your TA (listed on Canvas) first about assignments; they forward to me what they cannot resolve. Email me about makeups, your overall grade, absences over a week, accommodations, and significant or personal matters. Subject lines must include HIST {{course}}, your section (days/time or CRN), and the topic (e.g., "HIST {{course}} MWF 10:30 – Exam 2 makeup"); emails without it may go unanswered. Emails the syllabus answers may be pointed back to it. We reply within two business days (emails after 5PM or on weekends count from the next one); do not resend sooner.
