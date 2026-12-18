@@ -54,7 +54,7 @@ The course is worth **1000 points**. Nothing is weighted or curved — your grad
 |:------------------------------|------------:|------:|--------:|-------------:|-----------:|
 | Syllabus quiz                 | 20          | 1     | 1       | 20           | 2%         |
 | Lecture videos                | 5           | 39    | 36      | 180          | 18%        |
-| InQuizitives                  | 10          | 24    | 20      | 200          | 20%        |
+| InQuizitives                  | 10          | 25    | 20      | 200          | 20%        |
 | Exams                         | 200         | 4     | 3       | 600          | 60%        |
 | **Total**                     |             |       |         | **1000**     | **100%**   |
 
@@ -69,7 +69,7 @@ Final percentages are rounded to the nearest whole number before a letter grade 
 
 ## Dropped Scores
 
-Your three lowest lecture video scores, four lowest InQuizitive scores, and lowest exam score are dropped at the end of the semester. This is automatic; you do not have to ask.
+Your three lowest lecture video scores, five lowest InQuizitive scores, and lowest exam score are dropped at the end of the semester. This is automatic; you do not have to ask.
 
 ## Bonus Points
 
@@ -111,7 +111,7 @@ Lecture videos are posted on the main page of the course: three each week (in we
 
 ## InQuizitives
 
-InQuizitives are assignments provided by Norton, tied to the textbook chapters on the schedule. Exam weeks have no InQuizitive. They are not a traditional quiz: wrong answers do not automatically cost you, and the activity continues until you reach the point threshold for that assignment. Once you hit the threshold you can keep working for additional practice if you choose to. **InQuizitives are due by 11:59PM Central Time on Thursday of the week they are assigned.** Your four lowest scores are dropped.
+InQuizitives are assignments provided by Norton, one for each textbook chapter assigned outside exam weeks. Exam weeks have no InQuizitive. They are not a traditional quiz: wrong answers do not automatically cost you, and the activity continues until you reach the point threshold for that assignment. Once you hit the threshold you can keep working for additional practice if you choose to. **InQuizitives are due by 11:59PM Central Time on Thursday of the week they are assigned.** Your five lowest scores are dropped, so your best 20 of 25 InQuizitives count toward your grade.
 
 ## Exams
 
