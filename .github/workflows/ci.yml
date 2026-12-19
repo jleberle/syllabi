@@ -45,7 +45,7 @@ jobs:
       # Informational only — never fails the build. check-boilerplate.py is
       # advisory by design (a deliberate one-off policy change for a single
       # course is legitimate), so this surfaces drift in the log without
-      # turning CI permanently red over a judgment call. See CLAUDE.md.
+      # turning CI permanently red over a judgment call. See MAINTENANCE.md.
       - name: Policy boilerplate drift (advisory)
         run: ./check-boilerplate.py || true
 

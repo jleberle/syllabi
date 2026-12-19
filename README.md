@@ -145,7 +145,7 @@ The **survey** template is the Spring 2027 HIST 1493 syllabus. A scaffold of
 and a `[student hours]` placeholder to fill in each term. The template does not
 follow later hand edits to SP27: to adopt them, diff a fresh scaffold against
 the edited syllabus and carry the differences into `templates/` (see
-`CLAUDE.md`). A survey course other than 1493 has no description,
+`MAINTENANCE.md`). A survey course other than 1493 has no description,
 learning outcomes, textbook, or weekly rows of its own yet, so those come out
 as `[placeholders]` and blank rows rather than 1493's content — add them under
 `templates/courses/<course>/` to make them the default for that course.
@@ -283,3 +283,5 @@ Enable the [hook](hooks/pre-commit) once per clone with
 `git config core.hooksPath hooks`. It calls the global hook first, so the
 dotfiles secret scan still covers ordinary content edits. Changes to the
 build tools, templates or calendars also trigger `./test.sh --no-build`.
+
+See the [maintenance notes](MAINTENANCE.md) for course updates, shared boilerplate, and PDF builds.

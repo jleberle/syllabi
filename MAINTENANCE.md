@@ -1,12 +1,4 @@
-# syllabi — session notes
-
-Operational knowledge for working on this repo: the things that are
-counterintuitive or that silently do nothing. README.md covers what the scripts
-do and how to call them — that is not repeated here.
-
-**What belongs here:** a fact a future session would otherwise get wrong.
-**What does NOT:** usage (README.md), per-change rationale (a code comment),
-a log of what a pass changed (git history).
+# Maintenance
 
 ## What this repo is
 
