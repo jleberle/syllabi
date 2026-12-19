@@ -520,6 +520,25 @@ else
 fi
 
 # ===========================================================================
+section "course pages — term and section selection"
+cp "$REPO/publish-web.py" "$SB/"
+run python3 -B - <<'PYTEST'
+import runpy
+from datetime import date
+from pathlib import Path
+
+select = runpy.run_path("publish-web.py")["newest_syllabus"]
+Path("calendar/2035-spring.conf").write_text("start = 2035-01-15\n")
+for name in ("SP35 HIST 9876 Online", "SP35 HIST 9876", "FA34 HIST 9876", "SU36 HIST 9876"):
+    Path(name + ".md").touch()
+assert select("9876", date(2034, 1, 1)) is None
+assert select("9876", date(2035, 1, 14))[0].name == "FA34 HIST 9876.md"
+assert select("9876", date(2035, 1, 15))[0].name == "SP35 HIST 9876.md"
+assert select("9876", date(2036, 6, 1))[0].name == "SP35 HIST 9876.md"
+assert select("9876", date(2036, 7, 1))[0].name == "SU36 HIST 9876.md"
+PYTEST
+assert_rc 0 "course pages skip future terms and prefer in-person on ties"
+
 section "static analysis"
 # ===========================================================================
 if command -v shellcheck >/dev/null 2>&1; then

@@ -227,7 +227,7 @@ cmd_syllabus() {
     # Course type: an explicit --type, else online by descriptor, else survey
     # below the 3000 level and upper-division above it.
     if [ -z "$type" ]; then
-        if echo "$descriptor" | grep -qi "online"; then type="online"
+        if grep -qi "online" <<< "$descriptor"; then type="online"
         elif [ "$course" -lt 3000 ]; then type="survey"
         else type="upper"
         fi

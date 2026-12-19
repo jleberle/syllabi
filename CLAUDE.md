@@ -90,18 +90,10 @@ addenda, and revised schedules in a semester folder are skipped by design — so
 a file that "won't build" is usually named wrong, not broken. Same filter
 applies in `Supplemental/`.
 
-### The pre-commit hook is off until you turn it on
+### Pre-commit checks
 
-Git does not track `.git/hooks/`. Once per clone:
-
-```bash
-git config core.hooksPath hooks
-```
-
-Without it `hooks/pre-commit` never runs and a broken `build.sh` commits
-cleanly. The hook is also path-gated — it fires only for changes to
-`build.sh`, `new.sh`, `schedule.py`, `test.sh`, `syllabus.tex`, `templates/`, or
-`calendar/`, so a Markdown-only commit is deliberately unaffected.
+Follow the [per-clone setup](README.md#pre-commit-hook). A local hooks path
+replaces Git’s global one, so keep the explicit call to the global hook.
 
 ## bash 3.2 is not enough
 
@@ -321,22 +313,11 @@ scaffolding an upper-division course.
 
 ## Publishing to the website
 
-`./publish-web.py` generates `website/content/courses/<course>/index.md` from
-the newest syllabus for each course. See that script's header for the
-contract; the important half is that it **owns** those files — hand edits to
-`content/courses/*/index.md` are overwritten on the next run. The website repo
-is assumed at `~/git/website`; override with `WEBSITE`.
-
-This deliberately mirrors `~/git/cv`'s `make publish`, which owns
-`website/content/cv/` the same way.
+See [Course pages](README.md#course-pages) for term selection and destinations.
+Hand edits to generated course pages disappear on the next run. Change the
+syllabus or its `web/` file instead.
 
 ## Verification
 
-`./test.sh` runs `new.sh`, `schedule.py` and `build.sh` in a temp sandbox and
-never touches the real tree. The sandbox uses fixture calendars (2032), not
-`calendar/`, so exact-date assertions survive edits to a real term; the real
-calendars are only checked for parsing cleanly. `--no-build` skips the PDF
-smoke tests and needs no toolchain. Run it after editing any of them — and
-note that with `shellcheck` installed it
-also asserts the scripts stay lint-clean, so a shellcheck upgrade can fail the
-suite without any change here.
+Follow [Testing](README.md#testing). Keep exact date assertions tied to fixture
+calendars so changes to real semesters cannot break them.

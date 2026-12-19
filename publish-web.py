@@ -35,7 +35,7 @@ Usage
     ./publish-web.py                 # regenerate every course that has web/<course>.md
     ./publish-web.py --course 1493   # just one
     ./publish-web.py --dry-run       # show what would change, write nothing
-    WEBSITE=/path/to/site ./publish-web.py
+    WEBSITE_REPO=/path/to/site ./publish-web.py
 """
 from __future__ import annotations
 
@@ -43,11 +43,15 @@ import argparse
 import os
 import re
 import sys
+from datetime import date
 from pathlib import Path
+
+from schedule import CalendarError, load_calendar
 
 ROOT = Path(__file__).resolve().parent
 WEB = ROOT / "web"
-WEBSITE = Path(os.environ.get("WEBSITE", Path.home() / "git" / "website"))
+# Preserve the original per-invocation override.
+WEBSITE = Path(os.getenv("WEBSITE") or os.getenv("WEBSITE_REPO") or Path.home() / "git" / "website")
 
 # Same shape build.sh treats as a syllabus, plus the course number and the
 # optional descriptor ("Online", "(MWF)") that decides delivery mode.
@@ -62,10 +66,10 @@ CANVAS_NOTICE = (
 )
 
 
-def newest_syllabus(course: str) -> tuple[Path, str, int, str] | None:
-    """The most recent syllabus for a course: (path, season, year, descriptor)."""
-    best = None
-    for p in ROOT.rglob("*.md"):
+def newest_syllabus(course: str, today: date) -> tuple[Path, str, int, str] | None:
+    """Latest started term, preferring in-person sections and then sorted paths."""
+    candidates = []
+    for p in sorted(ROOT.rglob("*.md")):
         if "templates" in p.parts or "web" in p.parts:
             continue
         m = SYLLABUS_RE.match(p.name)
@@ -73,13 +77,25 @@ def newest_syllabus(course: str) -> tuple[Path, str, int, str] | None:
             continue
         term, yy, _, desc = m.groups()
         season, order = SEASON[term]
-        key = (2000 + int(yy), order)
-        if best is None or key > best[0]:
-            best = (key, p, season, desc.strip())
-    if best is None:
+        year = 2000 + int(yy)
+        if year > today.year:
+            continue
+        if year == today.year:
+            calendar = ROOT / "calendar" / f"{year}-{season.lower()}.conf"
+            # Older terms lack calendars. Wait until the usual start month has passed.
+            start = date(year, {"SP": 2, "SU": 7, "FA": 9}[term], 1)
+            if calendar.is_file():
+                try:
+                    start = load_calendar(calendar).dates.get("start", start)
+                except CalendarError as exc:
+                    sys.exit(f"error: {exc}")
+            if start > today:
+                continue
+        priority = (year, order, "online" not in desc.lower())
+        candidates.append((priority, (p, season, year, desc.strip())))
+    if not candidates:
         return None
-    (year, _), path, season, desc = best
-    return path, season, year, desc
+    return max(candidates, key=lambda item: item[0])[1]
 
 
 def transform(src: str) -> str:
@@ -125,9 +141,9 @@ def render(course: str, dry: bool) -> bool:
     header_file = WEB / f"{course}.md"
     front = header_file.read_text().rstrip("\n")
 
-    found = newest_syllabus(course)
+    found = newest_syllabus(course, date.today())
     if found is None:
-        print(f"  {course}: no syllabus found — skipped", file=sys.stderr)
+        print(f"  {course}: no eligible syllabus — skipped", file=sys.stderr)
         return False
     path, season, year, desc = found
 
@@ -166,7 +182,7 @@ def main() -> int:
     if not WEB.is_dir():
         sys.exit(f"error: {WEB} does not exist (it holds the per-course front matter)")
     if not WEBSITE.is_dir():
-        sys.exit(f"error: website repo not found at {WEBSITE} (set WEBSITE=)")
+        sys.exit(f"error: website repo not found at {WEBSITE} (set WEBSITE_REPO)")
 
     courses = sorted(p.stem for p in WEB.glob("*.md"))
     if args.course:

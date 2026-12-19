@@ -17,7 +17,7 @@ LaTeX template.
 Install on macOS:
 
 ```
-brew install pandoc tectonic qpdf
+brew install bash pandoc tectonic qpdf
 ```
 
 The first build needs network access while tectonic populates its package
@@ -252,33 +252,34 @@ Then edit the generated file and compile:
 headings, serif body). To change layout or branding, edit that file — changes
 apply to all syllabi on the next build.
 
+## Course pages
+
+Run `./publish-web.py --dry-run` to see which syllabi would update the website.
+Exit code 1 means changes are pending when the preview completes successfully.
+Run `./publish-web.py` to write the pages, then review the website diff before
+publishing. Use `--course 1493` to limit either command to one course.
+
+The generator reads page settings from `web/<course>.md` and writes
+`content/courses/<course>/index.md` in the website checkout. The destination
+defaults to `~/git/website`. Set `WEBSITE_REPO` to change it. The older
+`WEBSITE` override takes precedence.
+
+Only terms that have started are eligible. Without a calendar start date,
+Spring, Summer and Fall become eligible on February 1, July 1 and September 1.
+Ties favor in-person sections, then the alphabetically first path. Courses
+without an eligible syllabus keep their existing page.
+
 ## Testing
 
-`test.sh` exercises `new.sh`, `schedule.py` and `build.sh` in a throwaway
-sandbox (a temp copy of the scripts and templates, with fixture calendars), so
-it never touches the real tree:
-
-```bash
-./test.sh              # full suite, including a build smoke test
-./test.sh --no-build   # skip the build tests (fast; no PDF toolchain needed)
-```
-
-It covers scaffolding and input validation, course types, term calendars
-(drop dates, break and holiday rows, flag overrides, malformed files), schedule
-generation (week ranges and counts), literal field substitution, calendar-date
-rejection, that the committed calendars parse cleanly, and the
-build pipeline (PDF output, incremental skips, per-file failure isolation,
-the term-prefix filter, and path handling). With `shellcheck` installed it
-also asserts the scripts stay lint-clean. Run it after editing either script.
+Run `./test.sh` after changing the tools. It uses a temporary copy of the
+scripts and templates to check scaffolding, dates, schedule generation,
+course-page selection and PDF builds. It also checks the real calendars for
+parse errors and runs ShellCheck when installed. Use `./test.sh --no-build`
+to skip the PDF tests.
 
 ### Pre-commit hook
 
-`hooks/pre-commit` runs `./test.sh --no-build` automatically, but only for
-commits that touch `build.sh`, `new.sh`, `schedule.py`, `test.sh`,
-`syllabus.tex`, `templates/`, or `calendar/` — ordinary syllabus content
-commits are unaffected. Git doesn't
-track `.git/hooks/`, so enable it once per clone:
-
-```bash
-git config core.hooksPath hooks
-```
+Enable the [hook](hooks/pre-commit) once per clone with
+`git config core.hooksPath hooks`. It calls the global hook first, so the
+dotfiles secret scan still covers ordinary content edits. Changes to the
+build tools, templates or calendars also trigger `./test.sh --no-build`.

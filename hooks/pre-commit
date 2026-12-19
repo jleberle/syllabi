@@ -14,8 +14,14 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
+# A local hooksPath replaces the global hook. Run it even for content edits.
+global_hooks="$(git config --global --path --get core.hooksPath || true)"
+if [[ -n "$global_hooks" && -x "$global_hooks/pre-commit" && ! "$global_hooks/pre-commit" -ef "$0" ]]; then
+    "$global_hooks/pre-commit"
+fi
+
 changed="$(git diff --cached --name-only --diff-filter=ACMR)"
-grep -qE '^(build\.sh|new\.sh|schedule\.py|test\.sh|syllabus\.tex|templates/|calendar/)' <<< "$changed" || exit 0
+grep -qE '^(build\.sh|new\.sh|schedule\.py|publish-web\.py|test\.sh|syllabus\.tex|templates/|calendar/)' <<< "$changed" || exit 0
 
 echo "pre-commit: build tooling changed, running ./test.sh --no-build" >&2
 "$ROOT/test.sh" --no-build
