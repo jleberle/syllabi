@@ -112,6 +112,22 @@ PDFs are written to `PDFs/` mirroring the semester folder structure, e.g.
 
 ## Adding a new semester
 
+### Semester rollover checklist
+
+Use Fall 2027 as an example. Substitute your term and course numbers.
+
+1. Create the [term calendar](#term-calendars) and fill in the registrar’s dates.
+2. Run `./new.sh syllabus` for each course using the examples below.
+3. Complete the readings, assignments and schedule. Review dates and policies.
+4. Run `./check-boilerplate.py` and review any policy differences.
+5. Run `./build.sh "2027 - Fall"` and review the PDFs in `PDFs/`.
+6. Review, commit and push the syllabus changes.
+7. Once the term starts, preview and regenerate the [course pages](#course-pages).
+   In `~/git/website`, review all changes and run `scripts/ship.sh "Update Fall 2027 course pages"` if needed.
+8. Run `dots status` to verify synchronization.
+
+### Create the calendar and syllabi
+
 Use `new.sh` to create correctly named folders and stub files. Once per term,
 record the registrar's dates; after that every syllabus for the term needs no
 date flags:
