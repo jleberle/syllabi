@@ -51,6 +51,7 @@ SNIPPET_DIRS = ("common", "survey", "upper", "online")
 # common/ survey/ upper/ online/ treated as an accepted variant (that is already how
 # new.sh resolves an include).
 VARIANT_GROUPS: dict[str, tuple[str, ...]] = {
+    "grade-disputes": ("grade-disputes", "grade-disputes-zoom"),
     "mandatory-reporting": ("mandatory-reporting", "mandatory-reporting-tas"),
 }
 
@@ -95,6 +96,21 @@ def current_term() -> tuple[int, int]:
     boundary only ever includes one extra term in an advisory report.
     """
     today = datetime.date.today()
+    # During winter break, start with the upcoming spring. The calendar
+    # gives the Monday of finals week. For years without a calendar,
+    # keep checking through the end of the third week of December.
+    if today.month == 12:
+        calendar = ROOT / "calendar" / f"{today.year}-fall.conf"
+        last_day = datetime.date(today.year, 12, 21)
+        # FA26 predates the calendar files. Its published week 17 ended Dec 11.
+        if today.year == 2026:
+            last_day = datetime.date(2026, 12, 11)
+        if calendar.exists():
+            match = re.search(r"^finals\s*=\s*([0-9-]{10})", calendar.read_text(), re.M)
+            if match:
+                last_day = datetime.date.fromisoformat(match[1]) + datetime.timedelta(days=4)
+        if today > last_day:
+            return (today.year + 1, 0)
     season = 0 if today.month <= 5 else (1 if today.month <= 7 else 2)
     return (today.year, season)
 
@@ -315,7 +331,10 @@ def main() -> int:
                     if r >= DETECT_RATIO:
                         candidates.append((r, vlabel, canon, n, block, start, size))
 
-            if exact or not candidates:
+            if exact:
+                checked += 1
+                continue
+            if not candidates:
                 continue
 
             checked += 1
