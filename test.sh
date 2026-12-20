@@ -147,6 +147,8 @@ run "$N" syllabus Fall 2030 1103 Online --start 2030-08-26
 SCHED_ON="2030 - Fall/FA30 HIST 1103 Online.md"
 assert_has "$SCHED_ON" "| 1 | Aug 26–Sep 1 |" "online week spans Mon-Sun"
 assert_has "$SCHED_ON" "| 1 | Aug 26–Sep 1 | **Sun:&nbsp;Syllabus Quiz" "online rows come from courses/<course>/online/"
+assert_has "$SCHED_ON" "[dropped] lowest InQuizitive scores" "online grading summary leaves the drop count open"
+assert_has "$SCHED_ON" "Your [dropped] lowest scores are dropped." "online InQuizitives section uses the same placeholder"
 assert_has "$SCHED_ON" "| Finals Week |" "online finals row is the last row"
 assert_has "$SCHED_ON" "A Note About Online Delivery" "online skeleton selected for online descriptor"
 assert_hasnt "$IP"     "A Note About Online Delivery" "in-person skeleton omits the online note"

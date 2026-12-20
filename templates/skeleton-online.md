@@ -57,7 +57,7 @@ Final percentages are rounded to the nearest whole number before a letter grade 
 
 ## Dropped Scores
 
-Your three lowest lecture video scores, four lowest InQuizitive scores, and lowest exam score are dropped at the end of the semester. This is automatic; you do not have to ask.
+Your three lowest lecture video scores, [dropped] lowest InQuizitive scores, and lowest exam score are dropped at the end of the semester. This is automatic; you do not have to ask.
 
 ## Bonus Points
 
@@ -97,7 +97,7 @@ Lecture videos are posted on the main page of the course: three each week (in we
 
 ## InQuizitives
 
-InQuizitives are assignments provided by Norton, tied to the textbook chapters on the schedule. They are not a traditional quiz: wrong answers do not automatically cost you, and the activity continues until you reach the point threshold for that assignment. Once you hit the threshold you can keep working for additional practice if you choose to. **InQuizitives are due by 11:59PM Central Time on Thursday of the week they are assigned.** Your four lowest scores are dropped.
+InQuizitives are assignments provided by Norton, tied to the textbook chapters on the schedule. They are not a traditional quiz: wrong answers do not automatically cost you, and the activity continues until you reach the point threshold for that assignment. Once you hit the threshold you can keep working for additional practice if you choose to. **InQuizitives are due by 11:59PM Central Time on Thursday of the week they are assigned.** Your [dropped] lowest scores are dropped.
 
 ## Exams
 

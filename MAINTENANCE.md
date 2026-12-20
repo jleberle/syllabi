@@ -65,11 +65,16 @@ course has no meeting days. The rows are written for a 15-week term, so an
 schedule written by hand.
 
 `skeleton-online.md` was derived from `SP27 HIST 1103 Online` on 2026-10-30.
-Scaffolding SP27 1103 Online now differs from the committed file only in
-term-specific fill-ins: `[student hours]`, the InQuizitive counts
-(`[points]`/`[given]`/`[counted]`, which differ by course), the week-one
-system-check date, 1103's chapter-pacing sentence, and 1103's two notes that
-exam weeks have no InQuizitive (1493 Online has one in exam weeks 4 and 8). 1493 Online further
+Fill in `[points]`, `[given]`, and `[counted]` in the InQuizitive row of the
+grade table. Use the same `[counted]` value in the bonus policy. Subtract
+`[counted]` from `[given]` and write the result in words for both `[dropped]`
+placeholders, in the grading summary and the InQuizitives section. For
+Spring 2027, HIST 1103 drops five of 25 and HIST 1493 drops four of 14.
+Check the schedule each term before reusing those numbers.
+
+Other fill-ins include `[student hours]`, the week-one system-check date,
+1103's chapter-pacing sentence, and 1103's two notes that exam weeks have
+no InQuizitive (1493 Online has one in exam weeks 4 and 8). 1493 Online further
 differs where the course itself differs (its assigned primary sources and the
 source-analysis wording built on them, "multiple sections" in the contact
 line). The 39-video and grade table assume the
